@@ -30,7 +30,7 @@ extension BugFiler {
             let home = defaults.string(forKey: SettingsKey.homeName) ?? ""
             return [
                 .init("Home", home.isEmpty ? "not set" : home),
-                .init("Calendar access", "\(EKEventStore.authorizationStatus(for: .event))"),
+                .init("Calendar access", calendarAccess),
                 .init("Calendars scanned", calendars == 0 ? "not chosen" : "\(calendars)"),
                 .init("Look ahead", "\(defaults.object(forKey: SettingsKey.lookaheadDays) as? Int ?? 60) days"),
                 .init("Units", defaults.string(forKey: SettingsKey.temperatureUnit)
@@ -38,6 +38,17 @@ extension BugFiler {
             ]
         }
         return filer
+    }
+
+    private static var calendarAccess: String {
+        switch EKEventStore.authorizationStatus(for: .event) {
+        case .notDetermined: "not asked yet"
+        case .restricted: "restricted"
+        case .denied: "denied"
+        case .fullAccess: "full"
+        case .writeOnly: "write only"
+        @unknown default: "unknown"
+        }
     }
 }
 #endif
