@@ -39,6 +39,7 @@ struct LibraryView: View {
                 .onMove(perform: move)
             }
             .navigationTitle("Packing Library")
+            .reportsBugs()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) { EditButton() }
@@ -131,6 +132,7 @@ struct CategoryEditor: View {
             }
         }
         .navigationTitle(category.name)
+        .reportsBugs()
         .toolbar { EditButton() }
         .sheet(isPresented: $addingTrigger) {
             TriggerEditor { metric, comparison, threshold in
@@ -195,6 +197,7 @@ private struct TriggerEditor: View {
                 }
             }
             .navigationTitle("Weather trigger")
+            .reportsBugs()
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: metric) { _, new in
                 displayValue = units.displayValue(defaultThreshold(new), for: new).rounded()

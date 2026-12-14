@@ -32,6 +32,7 @@ struct RootView: View {
             .environment(\.units, UnitFormatter(temperatureUnit: TemperatureUnit(rawValue: unitRaw) ?? .localeDefault))
             #if DEBUG
             .task { await DemoCalendar.seedIfRequested() }
+            .modifier(BugReportsRoot())
             #endif
     }
 }

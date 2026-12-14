@@ -126,6 +126,7 @@ struct LegEditor: View {
                 }
             }
             .navigationTitle(leg.place.name.isEmpty ? "New destination" : "Edit stop")
+            .reportsBugs()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

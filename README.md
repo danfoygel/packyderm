@@ -15,6 +15,25 @@ up to ~30 minutes to start working.
 
 Debug builds can seed sample travel events into the simulator's calendar: launch with `-demoCalendar YES`.
 
+## Bug reports
+
+Debug builds have a ladybug button on every screen ([BugFiler](https://github.com/danfoygel/bugfiler), a private
+package, so the Mac needs git credentials for it). Reports become issues in the private
+[danfoygel/packyderm-bugs](https://github.com/danfoygel/packyderm-bugs), where
+[bugflow](https://github.com/danfoygel/bugflow) triages them; a 👍 on a report approves it for the fixer, and PRs here
+get Claude's review (`.github/bugflow.json` and `.github/bugflow.md`).
+
+The app files with a fine-grained token for danfoygel/packyderm-bugs with only **Issues: Read and write**, kept in the
+Mac's keychain and put into Debug builds by `scripts/bug-reports-build.sh`:
+
+```bash
+security add-generic-password -U -a "$USER" -s packyderm-bug-reports -w
+```
+
+Without it reports wait on the phone. Release builds, which go to the App Store, have no bug button and no token,
+and the script removes BugFiler's privacy manifests from them, so the App Store privacy answers stay "Data Not
+Collected".
+
 ## App Store
 
 `appstore/SUBMISSION.md` has every App Store Connect field and `appstore/screenshots/` the screenshots. The support

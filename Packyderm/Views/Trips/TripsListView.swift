@@ -44,6 +44,7 @@ struct TripsListView: View {
                 }
             }
             .navigationTitle("Packyderm")
+            .reportsBugs()
             .navigationDestination(for: Trip.self) { TripDetailView(trip: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

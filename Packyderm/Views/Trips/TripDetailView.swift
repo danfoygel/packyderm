@@ -77,6 +77,7 @@ struct TripDetailView: View {
             }
         }
         .navigationTitle(trip.name)
+        .reportsBugs()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showingReadAloud = true } label: {
