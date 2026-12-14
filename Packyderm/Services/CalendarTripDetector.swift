@@ -305,12 +305,12 @@ final class CalendarTripDetector {
     static func looksLikeFlight(_ title: String) -> Bool {
         let lower = title.lowercased()
         if lower.contains("flight") || title.contains("✈") { return true }
-        return title.range(of: #"\b[A-Z]{3}\s*(→|->|–|—|-|to)\s*[A-Z]{3}\b"#, options: .regularExpression) != nil
+        return title.range(of: #"\b[A-Z]{3}\s*(\([^)]*\)\s*)?(→|->|–|—|-|to)\s*[A-Z]{3}\b"#, options: .regularExpression) != nil
     }
 
     static func flightDestination(in title: String) -> String? {
-        // "BOS → DEN", "SFO-JFK"
-        if let match = title.firstMatch(of: /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*([A-Z]{3})\b/) {
+        // "BOS → DEN", "SFO-JFK", "Flight: AAA (XX123) to BBB Confirmation ABC123"
+        if let match = title.firstMatch(of: /\b[A-Z]{3}\s*(?:\([^)]*\)\s*)?(?:→|->|–|—|-|to)\s*([A-Z]{3})\b/) {
             return "\(match.1) airport"
         }
         guard looksLikeFlight(title) else { return nil }
