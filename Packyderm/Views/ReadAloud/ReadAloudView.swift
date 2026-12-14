@@ -24,6 +24,7 @@ struct ReadAloudView: View {
                 }
             }
             .navigationTitle("Read aloud")
+            .reportsBugs()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

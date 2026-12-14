@@ -37,6 +37,7 @@ struct CalendarSettingsView: View {
             }
         }
         .navigationTitle("Calendars")
+        .reportsBugs()
         .navigationBarTitleDisplayMode(.inline)
         .task {
             let granted = await detector.requestAccess()

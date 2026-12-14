@@ -31,6 +31,7 @@ struct NewTripFlow: View {
         NavigationStack {
             content
                 .navigationTitle("New Trip")
+                .reportsBugs()
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {

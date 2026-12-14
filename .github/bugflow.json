@@ -1,0 +1,50 @@
+{
+  "app": "Packyderm",
+  "code_repo": "danfoygel/packyderm",
+  "bugs_repo": "danfoygel/packyderm-bugs",
+  "owner": "danfoygel",
+  "owner_name": "Dan",
+  "public": true,
+  "verify": [
+    "xcodegen generate   # always: Packyderm.xcodeproj is generated and git-ignored",
+    "xcodebuild -project Packyderm.xcodeproj -scheme Packyderm -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet build   # there are no unit tests yet: the Debug build is the check",
+    {
+      "run": "xcodebuild -project Packyderm.xcodeproj -scheme Packyderm -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet build && ! ls -d build/DerivedData/Build/Products/Release-iphonesimulator/Packyderm.app/BugFiler_* 2>/dev/null",
+      "if": "^(project\\.yml$|scripts/|Packyderm/App/)",
+      "note": "the App Store build: it must compile without DEBUG code and carry none of BugFiler's bundles"
+    }
+  ],
+  "checks_after_merge": [
+    "xcodegen generate && xcodebuild -project Packyderm.xcodeproj -scheme Packyderm -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet build"
+  ],
+  "review": {
+    "local": false,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "budget_usd": 10
+  },
+  "optimize": {
+    "min_fixes": 10,
+    "min_hours": 24,
+    "model": "opus",
+    "effort": "high",
+    "budget_usd": 15
+  },
+  "fixer": {
+    "large": {
+      "model": "opus",
+      "effort": "high",
+      "budget_usd": 80
+    },
+    "small": {
+      "model": "sonnet",
+      "effort": "medium",
+      "budget_usd": 20
+    },
+    "housekeeping": {
+      "model": "sonnet",
+      "effort": "low",
+      "budget_usd": 10
+    }
+  }
+}

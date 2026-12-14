@@ -69,6 +69,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .reportsBugs()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }

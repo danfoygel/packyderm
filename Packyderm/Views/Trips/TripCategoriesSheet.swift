@@ -29,6 +29,7 @@ struct TripCategoriesSheet: View {
                 }
             }
             .navigationTitle("Packing for")
+            .reportsBugs()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
