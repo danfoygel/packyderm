@@ -2,6 +2,7 @@
   "app": "Packyderm",
   "code_repo": "danfoygel/packyderm",
   "bugs_repo": "danfoygel/packyderm-bugs",
+  "code_issues": {"label": "bugflow-optimize"},
   "owner": "danfoygel",
   "owner_name": "Dan",
   "public": true,
