@@ -147,7 +147,7 @@ final class CalendarTripDetector {
             // A flight we can't parse; its location is usually the departure airport.
             return nil
         } else if Self.looksLikeAbsence(title) {
-            // "Kate - PTO", "Nalini OOO", "Sabbatical ... travel to Rome": availability notices, usually
+            // "Kate - PTO", "Nalini OOO", "Sabbatical - trip to Paris": availability notices, usually
             // someone else's on a shared calendar. Any place they name or locate is an office or someone's
             // home, not where you'll be; your own trips show up from their flights and hotels.
             return nil
