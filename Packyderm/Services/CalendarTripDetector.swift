@@ -146,9 +146,10 @@ final class CalendarTripDetector {
         } else if Self.looksLikeFlight(title) {
             // A flight we can't parse; its location is usually the departure airport.
             return nil
-        } else if Self.looksLikeAbsence(title) && Self.tripDestination(in: title) == nil {
-            // "Kate - PTO", "Nalini OOO": availability notices, usually a coworker's on a shared calendar.
-            // Any location on them is an office or someone's home, not where you'll be.
+        } else if Self.looksLikeAbsence(title) {
+            // "Kate - PTO", "Nalini OOO", "Sabbatical ... travel to Rome": availability notices, usually
+            // someone else's on a shared calendar. Any place they name or locate is an office or someone's
+            // home, not where you'll be; your own trips show up from their flights and hotels.
             return nil
         } else {
             if Self.looksLikeStay(title) {
@@ -183,7 +184,8 @@ final class CalendarTripDetector {
     }
 
     private func coveredDays(_ event: EKEvent) -> [Date] {
-        let first = calendar.startOfDay(for: event.startDate)
+        // An event already underway counts from today, so a trip can't start in the past.
+        let first = max(calendar.startOfDay(for: event.startDate), calendar.startOfDay(for: .now))
         // All-day events end at midnight of the following day.
         let endInstant = event.isAllDay ? event.endDate.addingTimeInterval(-1) : event.endDate
         let last = calendar.startOfDay(for: max(endInstant ?? event.startDate, event.startDate))

@@ -57,8 +57,9 @@ ahead N days (Settings). Events count as travel when their location is >80 km fr
 looks like a flight (“Flight to Denver”, “BOS → DEN”), a stay (hotel / Airbnb / multi-day event), or “Trip to Paris”.
 Each day gets the strongest signal (flight > hotel > multi-day event > event); away days with ≤2-day gaps form one trip; a
 flight home ends it. Between a flight out and the next flight (≤30 days later) you're assumed to be at the destination, and
-non-hotel events more than 300 km from it are ignored. Absence notices (“Kate PTO”, “OOO”, “Sabbatical”) and events
+non-hotel events more than 300 km from it are ignored. Absence notices (“Kate PTO”, “OOO”, “Sabbatical”, even when the title names a place) and events
 someone else organized without inviting you are skipped, since shared calendars are full of other people's plans.
+Days before today are never part of a trip, so an event already underway counts from today.
 Consecutive days within 40 km merge into one stop.
 
 ### Weather
