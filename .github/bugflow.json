@@ -10,9 +10,9 @@
     "xcodegen generate   # always: Packyderm.xcodeproj is generated and git-ignored",
     "xcodebuild -project Packyderm.xcodeproj -scheme Packyderm -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet build   # there are no unit tests yet: the Debug build is the check",
     {
-      "run": "xcodebuild -project Packyderm.xcodeproj -scheme Packyderm -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet build && ! ls -d build/DerivedData/Build/Products/Release-iphonesimulator/Packyderm.app/BugFiler_* 2>/dev/null",
+      "run": "xcodebuild -project Packyderm.xcodeproj -scheme Packyderm -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData -quiet build && ! ls -d build/DerivedData/Build/Products/Release-iphonesimulator/Packyderm.app/BugFiler_* 2>/dev/null && ! strings -a build/DerivedData/Build/Products/Release-iphonesimulator/Packyderm.app/Packyderm | grep -i bugfiler",
       "if": "^(project\\.yml$|scripts/|Packyderm/App/)",
-      "note": "the App Store build: it must compile without DEBUG code and carry none of BugFiler's bundles"
+      "note": "the App Store build: it must compile without DEBUG code and carry none of BugFiler's code or bundles"
     }
   ],
   "checks_after_merge": [

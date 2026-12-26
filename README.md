@@ -31,8 +31,8 @@ security add-generic-password -U -a "$USER" -s packyderm-bug-reports -w
 ```
 
 Without it reports wait on the phone. Release builds, which go to the App Store, have no bug button and no token,
-and the script removes BugFiler's privacy manifests from them, so the App Store privacy answers stay "Data Not
-Collected".
+and `project.yml` keeps BugFiler's code and privacy manifests out of them, so the App Store privacy answers stay "Data
+Not Collected".
 
 ## App Store
 

@@ -26,7 +26,7 @@ targets:
     dependencies:
       - package: BugFiler
         product: BugFilerUI
-    # Debug: the bug report token and BugFiler's build stamp. Release: BugFiler's privacy manifests removed.
+    # Debug: the bug report token and BugFiler's build stamp. Release: no token, and none of BugFiler's bundles.
     postBuildScripts:
       - name: Bug reports (Debug only)
         basedOnDependencyAnalysis: false
@@ -58,3 +58,7 @@ targets:
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Your location is used to set your home city, so trips can be told apart from home."
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Release:
+          # Keeps BugFiler's code and bundles out of the App Store build: `#if DEBUG` alone leaves the package linked.
+          EXCLUDED_SOURCE_FILE_NAMES: "$(inherited) BugFilerUI BugFilerUI.o BugFilerCore.o BugFiler_*.bundle"

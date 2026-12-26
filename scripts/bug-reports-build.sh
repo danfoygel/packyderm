@@ -8,8 +8,9 @@
 #   write (BugFiler's README, "Token"). Store it once with
 #       security add-generic-password -U -a "$USER" -s packyderm-bug-reports -w
 #   Without it the app still builds, and reports wait on the phone.
-# - Anything else (Release, the App Store): no token, and BugFiler's resource bundles are removed, so its privacy
-#   manifests stay out of the app's privacy report (appstore/SUBMISSION.md says "Data Not Collected").
+# - Anything else (Release, the App Store): no token. project.yml keeps BugFiler out (EXCLUDED_SOURCE_FILE_NAMES);
+#   any of its resource bundles that got in are removed here too, so its privacy manifests stay out of the app's
+#   privacy report (appstore/SUBMISSION.md says "Data Not Collected").
 set -eu
 
 app="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
