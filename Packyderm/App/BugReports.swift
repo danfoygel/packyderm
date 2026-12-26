@@ -2,8 +2,8 @@ import SwiftUI
 
 // In-app bug reports (BugFiler), filed as issues in the private danfoygel/packyderm-bugs, where bugflow triages them.
 // Debug builds only: the ones run from Xcode and installed on the family's devices. Release builds, which go to the
-// App Store, have no bug button and no token, and scripts/bug-reports-build.sh removes BugFiler's privacy manifests
-// from them (the App Store privacy answers say "Data Not Collected").
+// App Store, have no bug button and no token, and project.yml keeps BugFiler's code and privacy manifests out of them
+// (the App Store privacy answers say "Data Not Collected").
 
 #if DEBUG
 import BugFilerUI
